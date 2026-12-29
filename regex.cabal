@@ -13,7 +13,9 @@ library
     default-language: GHC2021
     -- allows the tests to time out on infinite loops that do not allocate
     ghc-options:      -fno-omit-yields
-    build-depends:    base >=4.13 && <5
+    build-depends:    base >=4.13 && <5,
+                      containers,
+                      mtl
 
 test-suite regex-test
     type:             exitcode-stdio-1.0
@@ -23,4 +25,6 @@ test-suite regex-test
     main-is:          Tests.hs
     ghc-options:      -threaded
     build-depends:    regex,
+                      containers,
+                      mtl,
                       base >=4.13 && <5
