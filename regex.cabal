@@ -1,0 +1,26 @@
+cabal-version:      3.0
+-- WARNING: YOU MUST NOT UNDER ANY CIRCUMSTANCES EDIT THIS FILE, YOU HAVE BEEN WARNED
+name:               regex
+version:            0.1.0.0
+synopsis:           Haskell January Test 13/14
+author:             Imperial College London
+maintainer:         j.willis19@imperial.ac.uk
+build-type:         Simple
+
+library
+    exposed-modules:  Regex, Examples
+    hs-source-dirs:   src
+    default-language: GHC2021
+    -- allows the tests to time out on infinite loops that do not allocate
+    ghc-options:      -fno-omit-yields
+    build-depends:    base >=4.13 && <5
+
+test-suite regex-test
+    type:             exitcode-stdio-1.0
+    hs-source-dirs:   test
+    default-language: GHC2021
+    other-modules:    IC.TestSuite
+    main-is:          Tests.hs
+    ghc-options:      -threaded
+    build-depends:    regex,
+                      base >=4.13 && <5
