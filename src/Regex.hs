@@ -40,10 +40,14 @@ Removes every @Plus@ and @Opt@ from a regular expression, by
 rewriting them in terms of the other operators.
 -}
 simplify :: RE -> RE
-simplify = undefined -- TODO: part 1
+simplify (Plus e) = Seq e (Rep e)
+simplify (Opt e) = Alt e Null
+simplify (Seq e1 e2) = Seq (simplify e1) (simplify e2)
+simplify (Alt e1 e2) = Alt (simplify e1) (simplify e2)
+simplify e = e
 
 ---- Part II: functions on NDAs (worth 44% of the test) ----
-
+--
 startState :: Automaton -> State
 startState = undefined -- TODO: part 2
 
